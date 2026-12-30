@@ -114,7 +114,7 @@ function add(i){
   const msg = "Hello, I want:\n" + cart.map(s=>`${s.name}, size ${s.size}, KSh ${s.price}`).join("\n") + `\nTotal: KSh ${total}`;
   order.href = `https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`;
 }
-order.onclick = e => { if(!cart.length){ e.preventEvent(); alert("Add a shoe first"); } };
+order.onclick = e => { if(!cart.length){ e.preventDefault(); alert("Add a shoe first"); } };
 </script>
 </body>
 </html>
