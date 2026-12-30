@@ -1,172 +1,120 @@
-<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Junior's Bakery</title>
+<title>StepUp School Shoes</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:110px}
-body{font-family:system-ui,Arial,sans-serif;background:#fff8ed;color:#402719;line-height:1.6;padding-bottom:80px}
-header{position:sticky;top:0;z-index:5;background:#402719;padding:12px 16px;text-align:center}
-header h1{color:#f3c77b;font:700 26px Georgia,serif}
-nav a{color:#fff;text-decoration:none;margin:0 8px;font-size:14px}
-section{padding:50px 18px;text-align:center}
-h2{font:700 28px Georgia,serif;margin-bottom:20px}
-.hero{padding:80px 20px;background:radial-gradient(circle at top,#f7e6c8,#e2c29a)}
-.hero h2{font-size:clamp(30px,8vw,52px);line-height:1.15}
-.hero p{margin-bottom:24px}
-.btn{display:inline-block;background:#754526;color:#fff;border:0;border-radius:30px;padding:12px 24px;font:700 15px system-ui,sans-serif;text-decoration:none;cursor:pointer}
-.filters{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:24px}
-.filters button{border:1px solid #754526;background:none;color:#754526;border-radius:20px;padding:6px 16px;cursor:pointer}
-.filters button.on{background:#754526;color:#fff}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;max-width:850px;margin:auto}
-.product{background:#fff;border-radius:18px;padding:20px 12px;box-shadow:0 4px 14px #0001;transition:transform .2s}
-.product:hover{transform:translateY(-5px)}
-.emoji{font-size:46px}
-.price{color:#9a622d;font-weight:700;margin-bottom:10px}
-.about{background:#f0dfc8}
-.about p{max-width:550px;margin:auto}
-.contact{background:#402719;color:#fff}
-.contact h2{color:#f3c77b}
-.contact p{margin-bottom:12px}
-footer{background:#29190f;color:#fff;text-align:center;padding:18px;font-size:13px}
-#bar{position:fixed;bottom:14px;left:14px;right:14px;z-index:6}
-#bar .btn{width:100%;max-width:500px;display:block;margin:auto;box-shadow:0 6px 18px #0005}
-dialog{margin:auto;width:min(92vw,420px);border:0;border-radius:18px;padding:22px;color:#402719}
-dialog::backdrop{background:#0008}
-.row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:10px 0}
-.row button{width:32px;height:32px;border-radius:50%;border:1px solid #754526;background:none;cursor:pointer}
-input{width:100%;padding:11px;margin:6px 0;border:1px solid #c9ab85;border-radius:10px;font-size:15px}
-.actions{display:flex;gap:10px;justify-content:space-between;margin-top:12px}
-.photo{width:100%;height:110px;object-fit:cover;border-radius:12px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,Arial,sans-serif;background:#0b1020;color:#fff;text-align:center;overflow-x:hidden}
+header{padding:32px 16px 8px}
+h1{font-size:2rem;color:#ffc93c}
+h2{margin:32px 0 16px}
+.stage{height:300px;perspective:900px;display:flex;align-items:center;justify-content:center;touch-action:pan-y;cursor:grab}
+.ring{position:relative;width:150px;height:190px;transform-style:preserve-3d}
+.face{position:absolute;inset:0;border-radius:18px;background:linear-gradient(160deg,#fff,#c9d4ff);color:#0b1020;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 30px #4f6bff88}
+.pic{position:relative;width:130px;height:100px}
+.pic svg{width:100%;height:100%}
+.pic img{position:absolute;inset:0;background:#fff;width:100%;height:100%;object-fit:cover;border-radius:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;padding:0 16px;max-width:800px;margin:auto}
+.card{background:#fff;color:#0b1020;border-radius:18px;padding:14px;transition:transform .2s;display:flex;flex-direction:column;align-items:center;gap:8px}
+.card:active,.card:hover{transform:perspective(600px) rotateX(8deg) rotateY(-8deg) scale(1.03)}
+select,button,.order{font:inherit;border:0;border-radius:30px;padding:10px 16px}
+button,.order{background:#ffc93c;color:#0b1020;font-weight:bold;cursor:pointer}
+.order{display:block;width:calc(100% - 32px);max-width:500px;margin:24px auto;text-decoration:none}
+footer{padding:16px;color:#aab;font-size:.85rem}
 </style>
 </head>
 <body>
-
 <header>
-  <h1>🍞 Junior's Bakery</h1>
-  <nav><a href="#home">Home</a><a href="#menu">Menu</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <h1>StepUp School Shoes</h1>
+  <p>Strong shoes for every school day</p>
 </header>
 
-<section class="hero" id="home">
-  <h2>Freshly Baked Happiness!</h2>
-  <p>Delicious bread, cakes and treats made with love every day.</p>
-  <a href="#menu" class="btn">Order Now</a>
-</section>
+<div class="stage" id="stage"><div class="ring" id="ring"></div></div>
+<p>👆 Swipe to spin</p>
 
-<section id="menu">
-  <h2>Our Delicious Menu</h2>
-  <div class="filters" id="filters"></div>
-  <div class="products" id="products"></div>
-</section>
-
-<section class="about" id="about">
-  <h2>About Our Bakery</h2>
-  <p>Welcome to Junior's Bakery! We believe every day deserves something delicious. Fresh treats and happy customers are our passion.</p>
-</section>
-
-<section class="contact" id="contact">
-  <h2>Visit Us Today!</h2>
-  <p>📍 Meru Streets</p>
-  <p>📞 <a href="tel:+254114268187" style="color:#fff">+254 114 268 187</a></p>
-  <p>We welcome everyone!</p>
-  <a href="#home" class="btn">Back to Top ↑</a>
-</section>
-
-<footer><p>© 2026 Junior's Bakery.</p><p>Freshness in Every Bite ❤️</p></footer>
-
-<div id="bar"><button class="btn" id="open">🛒 View order</button></div>
-
-<dialog id="cart">
-  <h2>Your Order</h2>
-  <div id="items"></div>
-  <p><strong id="total"></strong></p>
-  <input id="name" placeholder="Your name">
-  <input id="when" placeholder="Pickup time, e.g. 10 am">
-  <div class="actions">
-    <button class="btn" id="close">Close</button>
-    <button class="btn" id="send">Send on WhatsApp</button>
-  </div>
-</dialog>
+<h2>Our Shoes</h2>
+<div class="grid" id="grid"></div>
+<a class="order" id="order" target="_blank" href="#">Order on WhatsApp (0)</a>
+<footer>Independent shop. Sample names and prices.</footer>
 
 <script>
-// Change the currency, products and prices here
-const CURRENCY = "$";
+// CHANGE THESE
 const PHONE = "254114268187";
-const MENU = [
-  ["bread.jpg","White Bread",3,"Bread"],
-  ["cake.jpg","Chocolate Cake",15,"Cakes"],
-  ["🍩","Donuts",2,"Treats"],
-  ["🧁","Cupcakes",3,"Cakes"],
-  ["☕","Coffee",10,"Drinks"]
+const shoes = [
+  {name:"Boys Lace-Up",  price:1800, photo:"shoe1.jpg", type:"lace"},
+  {name:"Girls Strap",   price:1600, photo:"shoe2.jpg", type:"strap"},
+  {name:"Buckle Shoe",   price:1700, photo:"shoe3.jpg", type:"buckle"},
+  {name:"Sports Shoe",   price:1500, photo:"shoe4.jpg", type:"sport"},
+  {name:"Junior Velcro", price:1400, photo:"shoe5.jpg", type:"velcro"},
+  {name:"Senior Classic",price:2200, photo:"shoe6.jpg", type:"classic"}
 ];
-const cart = {};
-const $ = id => document.getElementById(id);
 
-function el(tag, text, cls) {
-  const e = document.createElement(tag);
-  if (text) e.textContent = text;
-  if (cls) e.className = cls;
-  return e;
+// Drawn shoes. A photo (shoe1.jpg etc.) covers the drawing once uploaded.
+function draw(type){
+  const laces = '<path d="M76 43l-12 12M89 52l-12 11M103 57l-10 11" stroke="#ddd" stroke-width="4" stroke-linecap="round"/>'; 
+  if(type==="sport") return `<svg viewBox="0 0 200 120">
+    <path d="M18 88V48Q30 30 48 42Q60 50 76 34Q105 62 150 66Q188 72 188 90Z" fill="#e8262d"/>
+    <path d="M140 66Q188 72 188 90H140Q128 76 140 66Z" fill="#222"/>
+    <path d="M22 78Q70 88 128 62L134 70Q80 102 22 90Z" fill="#fff"/>
+    <path d="M18 50Q34 58 46 42L56 48Q45 72 18 72Z" fill="#222"/>
+    ${laces}
+    <path d="M14 88H190Q192 108 170 108H32Q14 108 14 88Z" fill="#fff" stroke="#bbb" stroke-width="2"/>
+    <path d="M24 108l8-7 10 7 10-7 10 7 10-7 10 7 10-7 10 7 10-7 10 7 10-7 10 7 10-7 10 7" fill="none" stroke="#222" stroke-width="3"/></svg>`;
+  const extra = {
+    lace: laces,
+    classic: laces + '<path d="M140 64Q128 76 132 90" fill="none" stroke="#777" stroke-width="2" stroke-dasharray="4 3"/>',
+    strap: '<path d="M62 40Q92 42 112 61L101 70Q85 54 60 52Z" fill="#333" stroke="#777"/><circle cx="68" cy="46" r="4" fill="#ddd"/>',
+    buckle: '<path d="M70 40L112 62L100 74L60 52Z" fill="#333"/><rect x="77" y="48" width="19" height="16" rx="3" fill="none" stroke="#e8c468" stroke-width="4"/>',
+    velcro: '<path d="M70 40L90 50L76 66L57 55ZM95 54L119 62L107 77L84 69Z" fill="#333" stroke="#888" stroke-width="2"/>'
+  }[type];
+  return `<svg viewBox="0 0 200 120">
+    <path d="M20 90V44Q24 32 40 36Q56 46 74 37Q92 58 122 62Q182 66 184 90Z" fill="#111"/>
+    <path d="M128 68Q160 68 174 81" fill="none" stroke="#fff" opacity=".5" stroke-width="5" stroke-linecap="round"/>
+    <path d="M30 48Q28 68 34 84" fill="none" stroke="#fff" opacity=".25" stroke-width="4" stroke-linecap="round"/>
+    ${extra}
+    <path d="M18 88H185Q188 100 176 101H76L68 95L62 106H20Z" fill="#2b2b2b"/>
+    <path d="M22 89H182" stroke="#999" stroke-width="2" stroke-dasharray="3 3"/></svg>`;
 }
+const pic = s => `<div class="pic">${draw(s.type)}<img src="${s.photo}" alt="${s.name}" onerror="this.remove()"></div>`;
 
-function showProducts(cat) {
-  $("products").replaceChildren(...MENU.filter(m => cat === "All" || m[3] === cat).map(([icon, name, price]) => {
-    const card = el("div", "", "product");
-    const add = el("button", "Add +", "btn");
-    add.onclick = () => change(name, 1);
-    card.append(icon.includes(".") ? Object.assign(el("img", "", "photo"), {src: icon, alt: name}) : el("div", icon, "emoji"), el("h3", name), el("p", CURRENCY + price, "price"), add);
-    return card;
-  }));
-}
-
-["All", ...new Set(MENU.map(m => m[3]))].forEach(cat => {
-  const b = el("button", cat, cat === "All" ? "on" : "");
-  b.onclick = () => {
-    [...$("filters").children].forEach(x => x.className = "");
-    b.className = "on";
-    showProducts(cat);
-  };
-  $("filters").append(b);
+const ring = document.getElementById("ring");
+const step = 360 / shoes.length;
+shoes.forEach((s,i) => {
+  ring.innerHTML += `<div class="face" style="transform:rotateY(${i*step}deg) translateZ(160px)">${pic(s)}<b>${s.name}</b><span>KSh ${s.price}</span></div>`;
 });
 
-const total = () => MENU.reduce((s, m) => s + m[2] * (cart[m[1]] || 0), 0);
-const count = () => Object.values(cart).reduce((a, b) => a + b, 0);
-
-function change(name, n) {
-  cart[name] = Math.max(0, (cart[name] || 0) + n);
-  const rows = MENU.filter(m => cart[m[1]]).map(m => {
-    const row = el("div", "", "row");
-    const minus = el("button", "−");
-    const plus = el("button", "+");
-    minus.onclick = () => change(m[1], -1);
-    plus.onclick = () => change(m[1], 1);
-    const qty = el("span");
-    qty.append(minus, " " + cart[m[1]] + " ", plus);
-    row.append(el("span", m[1]), qty);
-    return row;
-  });
-  $("items").replaceChildren(...(rows.length ? rows : [el("p", "Nothing added yet.")]));
-  $("total").textContent = "Total: " + CURRENCY + total();
-  $("open").textContent = "🛒 View order (" + count() + ") · " + CURRENCY + total();
+let angle = 0, lastX = null;
+function spin(){
+  if(lastX === null) angle += 0.35;
+  ring.style.transform = `translateZ(-160px) rotateY(${angle}deg)`;
+  requestAnimationFrame(spin);
 }
+spin();
+const stage = document.getElementById("stage");
+stage.onpointerdown = e => lastX = e.clientX;
+stage.onpointermove = e => { if(lastX !== null){ angle += (e.clientX-lastX)*0.5; lastX = e.clientX; } };
+window.onpointerup = window.onpointercancel = () => lastX = null;
 
-$("open").onclick = () => $("cart").showModal();
-$("close").onclick = () => $("cart").close();
-$("send").onclick = () => {
-  if (!count()) return alert("Please add something first.");
-  if (!$("name").value.trim()) return alert("Please enter your name.");
-  const lines = MENU.filter(m => cart[m[1]]).map(m => cart[m[1]] + " x " + m[1]);
-  const msg = ["Hello Junior's Bakery, I'd like to order:", ...lines,
-    "Total: " + CURRENCY + total(),
-    "Name: " + $("name").value.trim(),
-    "Pickup: " + ($("when").value.trim() || "Not stated")].join("\n");
-  window.open("https://wa.me/" + PHONE + "?text=" + encodeURIComponent(msg), "_blank");
-};
+const cart = [];
+const grid = document.getElementById("grid");
+shoes.forEach((s,i) => {
+  grid.innerHTML += `<div class="card">${pic(s)}<b>${s.name}</b><span>KSh ${s.price}</span>
+  <select id="size${i}" aria-label="Size"><option value="">Size</option>${[1,2,3,4,5,6,7,8,9].map(n=>`<option>${n}</option>`).join("")}</select>
+  <button onclick="add(${i})">Add +</button></div>`;
+});
 
-showProducts("All");
-change("White Bread", 0);
+const order = document.getElementById("order");
+function add(i){
+  const size = document.getElementById("size"+i).value;
+  if(!size){ alert("Choose a size first"); return; }
+  cart.push({...shoes[i], size});
+  const total = cart.reduce((t,s)=>t+s.price,0);
+  order.textContent = `Order on WhatsApp (${cart.length}) · KSh ${total}`;
+  const msg = "Hello, I want:\n" + cart.map(s=>`${s.name}, size ${s.size}, KSh ${s.price}`).join("\n") + `\nTotal: KSh ${total}`;
+  order.href = `https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`;
+}
+order.onclick = e => { if(!cart.length){ e.preventEvent(); alert("Add a shoe first"); } };
 </script>
 </body>
 </html>
